@@ -6,6 +6,7 @@ import finxLanding from "@/assets/images/projects/finx/landing.png";
 import sellerdeskCover from "@/assets/images/projects/sellerdesk/overview.png";
 import sellerdeskProduct from "@/assets/images/projects/sellerdesk/product.png";
 import sellerdeskOrder from "@/assets/images/projects/sellerdesk/order.png";
+import { FaBullseye } from "react-icons/fa";
 export type Project = {
   slug: string;
   title: string;
@@ -358,7 +359,7 @@ export const projects: Project[] = [
 
     technologies: ["Next.js", "FastAPI", "PostgreSQL", "Tailwind CSS"],
 
-    featured: true,
+    featured: false,
 
     liveUrl: "",
     githubUrl: "https://github.com/efaaz",

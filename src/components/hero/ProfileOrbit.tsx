@@ -145,8 +145,8 @@ function ProfileOrbit() {
               <p className="text-[10px] font-medium tracking-[0.2em] text-brand-cyan">
                 BUILDING
               </p>
-              <p className="mt-0.5 pb-1 text-sm font-medium text-white">AI ERP for SMEs</p>
-              <p className="mt-0.5 text-sm font-medium text-white">Next.js • FastAPI</p>
+              <p className="mt-0.5 pb-1 text-sm font-medium text-white">ERP for SMEs</p>
+              {/* <p className="mt-0.5 text-sm font-medium text-white">Next.js • NestJS</p> */}
             </div>
           </div>
         </FloatingCard>
@@ -219,7 +219,7 @@ function ProfileOrbit() {
               </p>
 
               <p className="mt-0.5 text-sm font-medium text-white">
-                Backend Architecture
+                Systems Design
               </p>
             </div>
           </div>

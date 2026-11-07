@@ -11,18 +11,18 @@ import bgImage from "@/assets/images/profile/currentlybg.jpg";
 const currentlyItems = [
   {
     label: "Building",
-    title: "AI ERP for SMEs",
+    title: "ERP for SMEs",
     description:
-      "Making business operations simpler and smarter.",
+      "Making social commerce business operations simpler and smarter.",
     icon: Pickaxe,
     color: "text-brand-cyan",
     iconBg: "bg-brand-cyan/10",
   },
   {
     label: "Learning",
-    title: "Backend Architecture",
+    title: "System Design",
     description:
-      "Exploring scalable systems with FastAPI & PostgreSQL.",
+      "Understanding how to design scalable and efficient systems.",
     icon: Brain,
     color: "text-brand-coral",
     iconBg: "bg-brand-coral/10",
