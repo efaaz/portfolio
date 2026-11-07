@@ -362,6 +362,42 @@ export default async function Page({ params }: PageProps) {
                   />
                 </a>
               )}
+              {project.vedioUrl && (
+                <a
+                  href={project.vedioUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="
+                  group
+                  inline-flex
+                  items-center
+                  gap-2
+                  rounded-full
+                  border
+                  border-brand-violet/30
+                  bg-brand-violet/10
+                  px-5
+                  py-3
+                  text-sm
+                  font-medium
+                  text-foreground
+                  transition-all
+                  duration-300
+                  hover:border-brand-violet/50
+                  hover:bg-brand-violet/15
+                "
+                >
+                  Video Demo
+                  <ExternalLink
+                    size={14}
+                    className="
+                    transition-transform
+                    group-hover:-translate-y-0.5
+                    group-hover:translate-x-0.5
+                  "
+                  />
+                </a>
+              )}
 
               {project.githubUrl && (
                 <a
@@ -375,17 +411,17 @@ export default async function Page({ params }: PageProps) {
                   gap-2
                   rounded-full
                   border
-                  border-white/8
-                  bg-white/2
+                  border-brand-violet/30
+                  bg-brand-violet/10
                   px-5
                   py-3
                   text-sm
                   font-medium
-                  text-muted-foreground
+                  text-foreground
                   transition-all
                   duration-300
-                  ho`ver:border-white/15
-                  hover:text-foreground
+                  hover:border-brand-violet/50
+                  hover:bg-brand-violet/15
                 "
                 >
                   Source Code

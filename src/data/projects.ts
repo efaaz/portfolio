@@ -3,7 +3,9 @@ import finxDashboard from "@/assets/images/projects/finx/dashboard.png";
 import finxTransection from "@/assets/images/projects/finx/transaction.png";
 import finxCategories from "@/assets/images/projects/finx/categories.png";
 import finxLanding from "@/assets/images/projects/finx/landing.png";
-
+import sellerdeskCover from "@/assets/images/projects/sellerdesk/overview.png";
+import sellerdeskProduct from "@/assets/images/projects/sellerdesk/product.png";
+import sellerdeskOrder from "@/assets/images/projects/sellerdesk/order.png";
 export type Project = {
   slug: string;
   title: string;
@@ -19,6 +21,7 @@ export type Project = {
 
   liveUrl?: string;
   githubUrl?: string;
+  vedioUrl?: string;
 
   githubFrontendUrl?: string;
   githubBackendUrl?: string;
@@ -199,6 +202,149 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "sellerdesk",
+    title: "SellerDesk",
+
+    description:
+      "An exploratory frontend prototype for simplifying order and inventory management for small social-commerce businesses.",
+
+    // Replace with your actual project cover screenshot.
+    image: sellerdeskCover,
+
+    year: 2026,
+    type: "Concept Prototype",
+
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Radix UI",
+      "Lucide React",
+      "localStorage",
+    ],
+
+    featured: true,
+
+    liveUrl: "https://social-commerce-sellerdesk-demo.vercel.app/",
+    githubUrl: "https://github.com/efaaz/social-commerce-sellerdesk-demo",
+    vedioUrl: "https://www.youtube.com/watch?v=vmUukOgjhGE",
+
+    overview:
+      "SellerDesk is a frontend concept demonstration exploring how small businesses selling through Facebook and Instagram could manage their daily operations from a single workspace. The prototype brings together product management, order processing, basic business insights, and printable order slips. It focuses on demonstrating a practical business workflow rather than delivering a complete production SaaS.",
+
+    problem:
+      "Many small social-commerce sellers manage customer orders, product availability, and business records through messages, spreadsheets, or notebooks. As order volumes grow, keeping track of customers, stock, and order progress can become increasingly difficult. Existing business management tools may also introduce learning and cost barriers for some smaller sellers. SellerDesk explores a simpler approach to these everyday operations.",
+
+    approach:
+      "I approached this as a small, frontend-first prototype. Instead of attempting to build a complete ERP system, I focused on one connected workflow: managing products, recording customer orders, tracking order status, and generating printable order slips. I used realistic sample data and browser storage to make the demonstration interactive and self-contained.",
+
+    architecture:
+      "The application uses Next.js App Router with a component-based structure. UI components are separated from shared application state, business logic, and data persistence. A custom React hook coordinates shared product and order state, while focused utility modules handle order validation, inventory transitions, product operations, and dashboard calculations. Browser localStorage provides persistence for the prototype. This is intentionally a lightweight frontend architecture, not a production multi-tenant system.",
+
+    frontend: {
+      title: "Implemented — Next.js Frontend",
+      description:
+        "Built with Next.js, React, TypeScript, Tailwind CSS, and shadcn/ui components. Includes a responsive seller dashboard, product and inventory management, interactive order creation, status management, and printable A5 order slips. React hooks manage shared application data and local UI state.",
+    },
+
+    backend: {
+      title: "Future Direction — NestJS",
+      description:
+        "For a production version, I would use NestJS to build a structured REST API with dedicated modules for authentication, shops, products, customers, and orders. It would handle server-side validation, authorization, and business operations. Authentication and tenant-level data isolation would ensure that each seller can only access their own business records.",
+    },
+
+    orm: {
+      title: "Planned — Prisma ORM",
+      description:
+        "I would use Prisma ORM for type-safe database access and schema management with TypeScript. It would provide a clear data model, generated database client, and migration workflow, making database changes easier to manage as the application evolves. Prisma is not implemented in the current prototype.",
+    },
+
+    db: {
+      title: "Planned — PostgreSQL",
+      description:
+        "PostgreSQL would serve as the central relational database for shops, users, products, customers, orders, and order items. Its transactional capabilities would help maintain inventory consistency and protect business data when multiple users perform operations concurrently. The current prototype uses localStorage instead.",
+    },
+
+    features: [
+      {
+        title: "Order Management",
+        description:
+          "Create customer orders, select multiple products, calculate order totals, search and filter records, and manage order status through a defined workflow.",
+      },
+      {
+        title: "Product & Inventory Management",
+        description:
+          "Add, edit, search, and manage products with separate cost prices, selling prices, SKUs, and available stock.",
+      },
+      {
+        title: "Business Dashboard",
+        description:
+          "Display an overview of orders, sales, pending work, estimated gross profit, and low-stock products using calculated business data.",
+      },
+      {
+        title: "Inventory-aware Order Workflow",
+        description:
+          "Validate product availability before confirming orders, deduct stock on confirmation, and restore stock when a confirmed order is cancelled.",
+      },
+      {
+        title: "Printable Order Slips",
+        description:
+          "Generate branded order fulfilment slips containing shop information, customer details, product quantities, and order totals, with browser-based PDF printing.",
+      },
+    ],
+
+    technicalDecisions: [
+      {
+        title: "Frontend-first implementation",
+        description:
+          "Focused on the frontend development scope and used localStorage to demonstrate an interactive workflow without introducing backend infrastructure that was not required for this evaluation.",
+      },
+      {
+        title: "Built-in React state management",
+        description:
+          "Used useState and a custom application hook instead of introducing Redux or Zustand. The current shared state requirements did not justify another state management dependency.",
+      },
+      {
+        title: "Right-sized application architecture",
+        description:
+          "Kept the folder structure straightforward while separating UI components, application state, business operations, and storage. Avoided introducing additional architectural layers without a clear benefit.",
+      },
+      {
+        title: "Native browser printing",
+        description:
+          "Used window.print() and dedicated print CSS for generating order slips instead of adding a PDF generation dependency for a relatively simple printing requirement.",
+      },
+      {
+        title: "Historical order snapshots",
+        description:
+          "Stored product names and prices inside order items so that historical orders retain their original information even when product details change later.",
+      },
+    ],
+
+    challenges:
+      "One important challenge was deciding how much architecture and tooling the prototype actually needed. I explored different approaches but found that some introduced more complexity than the scope justified. I also had to handle inventory changes across order status transitions and debug browser print behavior involving the Radix Dialog portal. Another consideration was implementing browser persistence carefully within Next.js, where localStorage is only available on the client.",
+
+    lessons:
+      "This project reinforced that good engineering is not about using the most sophisticated tools or adding abstraction everywhere. It is about understanding the requirements, selecting appropriate technologies, recognizing trade-offs, and keeping the solution maintainable without introducing unnecessary complexity. I also learned to distinguish between a working frontend demonstration and the additional engineering required for a reliable multi-user production system.",
+
+    screenshots: [
+      {
+        src: sellerdeskCover,
+        alt: "SellerDesk overview",
+      },
+      {
+        src: sellerdeskProduct,
+        alt: "SellerDesk products",
+      },
+      {
+        src: sellerdeskOrder,
+        alt: "SellerDesk orders",
+      },
+    ],
+  },
+  {
     slug: "ai-erp",
     title: "AI ERP",
     description:
@@ -290,8 +436,6 @@ export const projects: Project[] = [
 
     lessons:
       "This project changed how I think about software architecture. Once the domain becomes complex, the quality of the model behind the interface matters more than how quickly individual features can be implemented.",
-
-  
   },
   {
     slug: "servicesphere",
