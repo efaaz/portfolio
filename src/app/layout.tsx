@@ -35,16 +35,16 @@ export const metadata: Metadata = {
 
   openGraph: {
     type: "website",
-    locale: siteConfig.locale,
-    url: siteConfig.url,
-    siteName: siteConfig.name,
-    title: siteConfig.title,
-    description: siteConfig.description,
+    url: "https://efaaz.vercel.app/",
+    siteName: "Efaz",
+    title: "Wasifur Rahman Efaz — Software Engineer",
+    description:
+      "Building thoughtful digital experiences. Exploring technology, systems, business, and human behavior.",
     images: [
       {
-        url: absoluteUrl("/images/og/default.jpg"),
-        width: 1200,
-        height: 630,
+        url: "/images/og/portfolio.png",
+        width: 1648,
+        height: 928,
         alt: "Wasifur Rahman Efaz — Software Engineer",
       },
     ],
